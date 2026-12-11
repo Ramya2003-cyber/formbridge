@@ -1,7 +1,7 @@
 # FormBridge
 
 A zero-API-cost application readiness workspace for the Open Agentic Web Challenge. Paste requirement lines and document names; get a conservative checklist with exact source quotations. Optional two-agent discussion runs a small open model on the visitor's GPU, inside a browser worker.
-
+live demo- https://ramya2003-cyber.github.io/formbridge/
 ## Run
 
 Node.js 22 or newer is the only development dependency. No npm install, account, API key, credit card, database or paid service is required.
