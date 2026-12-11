@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "formbridge",
+  "front_man": "readiness_guide",
+  "available": false,
+  "reason": "Static bundle; no public MCP server is deployed."
+}

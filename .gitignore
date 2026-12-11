@@ -1,0 +1,5 @@
+node_modules/
+.openai/*.tar
+.openai/*.tgz
+.openai/*.tar.gz
+*.log
