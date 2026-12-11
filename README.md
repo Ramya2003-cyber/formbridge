@@ -56,6 +56,8 @@ The upstream builder warning about omitted CRUSE is intentional: FormBridge uses
 
 The Site identity is in `.openai/hosting.json`. Owner-private hosting is a preview and is not sufficient for the competition's public URL requirement.
 
+The hosted preview has now been tested while signed in. Anonymous page and manifest requests return HTTP 401. See `SUBMISSION_READINESS.md` for the hosted, spending and protocol checks and the remaining entry requirements.
+
 ## Attribution
 
 Application code: MIT (`LICENSE`). Copied runtime and vendored network builder: Cognizant agentic-web, Apache-2.0 (`AGENTIC-WEB-LICENSE` and runtime `LICENSE.txt`), source commit `845c2806f84c86d7d653c50ed577fda670ce138f`. Upstream source: https://github.com/cognizant-ai-labs/agentic-web. The included runtime is copied unchanged. WebLLM is loaded from the public package registry CDN; model licensing remains with the respective model publisher.
