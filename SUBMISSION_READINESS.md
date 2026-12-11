@@ -1,6 +1,6 @@
 # FormBridge submission readiness · 11 December 2026
 
-**Latest status:** the GitHub Pages deployment is public; the old private-preview access blocker below is historical. A real external-origin check found an empty action bridge. A stateless checker fix passed the actual two-origin browser test and is prepared in `docs/`, awaiting the owner's GitHub push. See `GITHUB_PAGES_CHECKS.md`. Public-site interoperability must be retested after that deployment; the entrant video and final submission are still outstanding.
+**Latest status:** the GitHub Pages deployment is public; the old private-preview access blocker below is historical. The stateless checker fix is deployed and passed a real external-origin browser test against the public GitHub site, returning the expected source-linked report. See `GITHUB_PAGES_CHECKS.md` for the exact diagnostic scope. The entrant video, submission screenshots and final registration/submission remain outstanding.
 
 ## Hosted preview check
 

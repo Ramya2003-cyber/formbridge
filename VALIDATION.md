@@ -1,6 +1,6 @@
 # Observed validation · 11 December 2026
 
-Latest GitHub Pages check: public HTTP/CORS and real neural workflow passed. The deployed graph exposed no public action; a stateless bridge fix passed real two-origin browser execution locally. See `GITHUB_PAGES_CHECKS.md` for the deployment boundary and reproduction details.
+Latest GitHub Pages check: public HTTP/CORS and real neural workflow passed. The stateless bridge fix is deployed and passed real external-origin browser execution against GitHub Pages. All 26 automated tests passed for this code. See `GITHUB_PAGES_CHECKS.md` for the diagnostic scope and reproduction details.
 
 Follow-up: the signed-in hosted preview and real local neural workflow passed. Added zero-spending and two-origin protocol integration checks; see `SUBMISSION_READINESS.md` for the results and the confirmed anonymous-access blocker. Fixture protocol tests do not certify the hosted application as fully interoperable.
 

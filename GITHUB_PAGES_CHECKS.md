@@ -24,10 +24,12 @@ Tested the actual patched app at `http://127.0.0.1:4181` from a separate caller 
 
 The diagnostic source is `tests/browser-harness.html`, `tests/browser-harness.js` and `scripts/serve-interop.mjs`. It is kept outside the published `docs` folder. Only fictional sample data was used.
 
-## Deployment still required
+## Live deployment verified
 
-The fix is synchronized into `docs/`, ready for GitHub Pages. It has not been pushed by the assistant because the owner chose to perform GitHub publishing. Until the commit is pushed and Pages redeploys, the public site still has the older bridge.
+The owner attempted to push the prepared fix. GitHub rejected it because a remote README update was ahead of the local branch. That change was preserved, the duplicate demo-link conflict was resolved, and the fix was rebased onto the remote branch and pushed normally as commit `96ced6012bd5a119b8f2b2434c8b5fe53d474b04`. No force push was used. GitHub's Pages workflow completed successfully.
 
-After deployment, repeat the live cross-origin diagnostic against `https://ramya2003-cyber.github.io/formbridge/formbridge`. Full certification against every third-party runtime is not claimed.
+The actual browser diagnostic at `http://localhost:4180` loaded `https://ramya2003-cyber.github.io/formbridge/formbridge`, discovered exactly one read-only checker with no discovery issues, invoked the real deployed iframe/message-channel bridge and returned all six source-linked findings with counts **3 / 1 / 2**. This live cross-origin test passed. Inference for the protocol diagnostic was explicitly scripted and free; the real neural UI workflow was verified separately. Full certification against every third-party runtime is not claimed.
+
+An earlier browser cache partition briefly retained the old empty bridge during deployment. Anonymous HTTP checks confirmed the new files, and a fresh top-level browser origin verified the updated live capability. GitHub serves these assets with a ten-minute cache lifetime, so existing visitors may need a refresh after updates.
 
 No purchase, paid API call, billing configuration or new paid subscription was used. Tests and the real neural model ran locally using the existing device and connection.

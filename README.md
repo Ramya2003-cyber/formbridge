@@ -58,7 +58,7 @@ The upstream builder warning about omitted CRUSE is intentional: FormBridge uses
 
 The Site identity is in `.openai/hosting.json`. Owner-private hosting is a preview and is not sufficient for the competition's public URL requirement.
 
-The GitHub Pages site is public and its agent files are anonymously accessible with CORS headers. See `GITHUB_PAGES_CHECKS.md` for the live checks and the stateless bridge fix awaiting the owner's push. The earlier Sites preview findings in `SUBMISSION_READINESS.md` are historical.
+The GitHub Pages site is public and its agent files are anonymously accessible with CORS headers. The stateless bridge is deployed and passed the real cross-origin browser check. See `GITHUB_PAGES_CHECKS.md` for the verified scope and limits. The earlier Sites preview findings in `SUBMISSION_READINESS.md` are historical.
 
 For GitHub Pages, copy the contents of `dist/` into `docs/`, retain `docs/.nojekyll`, commit and push to `github main`. Pages publishes `main`'s `/docs` folder. After changing network instructions or metadata, regenerate artifacts before copying.
 
