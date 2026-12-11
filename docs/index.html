@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn application requirements into a private, evidence-linked readiness checklist. No API keys or paid inference.">
+  <title>FormBridge · Know what’s missing</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23115e59'/%3E%3Cpath d='M10 28V12h20v16M10 20h20M20 12v16' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <header class="topbar"><a class="brand" href="./" aria-label="FormBridge home"><span class="brand-icon" aria-hidden="true">▥</span> FormBridge</a><span class="pill">Private by design</span></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title"><div><p class="eyebrow">A little clarity before you apply</p><h1 id="hero-title">Know what’s missing.<br><span>Keep your documents yours.</span></h1><p class="intro">Bring the requirements and your document list. Get a practical checklist, with the original words behind every finding.</p></div><aside class="promise"><span class="promise-symbol" aria-hidden="true">◈</span><strong>Your browser. Your workspace.</strong><p>No account, API key or paid inference. Your application text stays on this device.</p><small>Nothing is submitted on your behalf.</small></aside></section>
+    <section id="workspace" aria-labelledby="workspace-title"><div class="section-heading"><div><p class="eyebrow">The workspace</p><h2 id="workspace-title">From requirements to next steps</h2></div><button id="load-example" class="quiet">Use fictional example</button></div>
+      <div class="workspace-grid">
+        <form id="review-form" class="panel input-panel">
+          <label for="application-title">Application name</label><input id="application-title" maxlength="200" placeholder="e.g. Community Learning Fellowship">
+          <div class="field-heading"><label for="requirements">What the application asks for</label><label class="file-button" for="requirements-file">Import .txt</label><input id="requirements-file" type="file" accept=".txt,text/plain" class="visually-hidden"></div>
+          <p id="requirements-help" class="hint">Paste the published requirements. Use one condition per line, up to 60 lines. Keep the original wording.</p><textarea id="requirements" rows="8" maxlength="16000" aria-describedby="requirements-help" placeholder="Proof of identity is required.&#10;Provide your latest academic transcript."></textarea>
+          <label for="documents">Documents you already have</label><p id="documents-help" class="hint">One filename or document name per line. File contents are never uploaded or inspected.</p><textarea id="documents" rows="4" maxlength="16000" aria-describedby="documents-help" placeholder="identity-card.pdf&#10;academic-transcript.pdf"></textarea>
+          <div class="form-actions"><button type="submit" class="primary">Check readiness</button><button type="button" id="clear" class="quiet">Clear workspace</button></div>
+          <p id="form-status" class="status" role="status" aria-live="polite">The example is fictional. Replace it with your own requirements when you’re ready.</p>
+        </form>
+        <div class="panel results-panel" aria-labelledby="results-title"><div class="results-header"><h3 id="results-title">Your readiness checklist</h3><button id="download" class="quiet" disabled>Save checklist</button></div><div id="results" aria-live="polite"><div class="empty"><span aria-hidden="true">▤</span><h3>A clearer next step starts here.</h3><p>Run a check to see document matches, possible gaps and conditions that need your attention.</p><div class="legend"><span>Listed by name</span><span>Not found by name</span><span>Needs review</span></div></div></div></div>
+      </div>
+    </section>
+    <section class="panel assistant-panel" aria-labelledby="assistant-title"><div class="assistant-heading"><div><p class="eyebrow">Optional · on-device AI</p><h2 id="assistant-title">Talk through your checklist</h2><p>Two agents read the requirements and audit the evidence. The AI model runs in your browser, with no per-call fee.</p></div><span id="ai-badge" class="pill">Model not loaded</span></div>
+      <div class="model-setup"><div><strong>Start only when you want to</strong><p class="hint">Loading downloads an open model and its runtime from public hosts, using your internet connection and disk cache. A compatible WebGPU browser and roughly 1 GB of available GPU memory are needed. The checklist above works without it.</p></div><button id="load-model" class="secondary">Load free local model</button></div>
+      <progress id="model-progress" max="1" value="0" hidden aria-label="Model download progress"></progress><p id="model-status" role="status" class="status">No model or external script is downloaded until you choose to load it.</p>
+      <div id="chat-log" class="chat-log" role="log" aria-label="Assistant conversation" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form"><label class="visually-hidden" for="chat-input">Ask about your checklist</label><input id="chat-input" maxlength="1000" placeholder="What should I prepare next?" disabled><button id="send" type="submit" class="primary" disabled>Ask agents</button><button id="stop" type="button" class="quiet" hidden>Stop</button></form>
+      <details class="trace"><summary>See the agents’ work</summary><ol id="trace-log"></ol></details>
+    </section>
+    <section class="how"><article><span class="eyebrow">Evidence before confidence</span><h3>Every finding has a source.</h3><p>Quotes link back to your requirement lines. A filename match never means a document is valid or that you qualify.</p></article><article><span class="eyebrow">A useful second pair of eyes</span><h3>Ambiguity stays visible.</h3><p>Exceptions, eligibility conditions and unfamiliar document types are held for review. FormBridge does not guess them away.</p></article><article><span class="eyebrow">Zero API spending</span><h3>No credits to run out of.</h3><p>Core checks are plain local code. Optional AI uses the computer you already have. There is no cloud model fallback.</p></article></section>
+  </main>
+  <footer><span class="brand">FormBridge</span><p>A readiness aid, not an eligibility decision. Verify details with the application organiser.</p><a href="agent-manifest.json">Open agent network</a></footer>
+</body>
+</html>

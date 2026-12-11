@@ -1,0 +1,13 @@
+{
+  "brand": "FormBridge",
+  "networks": [{ "name": "formbridge", "front_man": "readiness_guide", "hocon": "./formbridge.network.json", "description": "A private application readiness assistant with exact source evidence.", "tags": ["agentified-website", "local-inference", "application-readiness"], "sample_queries": ["What should I prepare next?", "Which conditions need manual review?", "Submit this application for me."] }],
+  "llm_router": { "base_url": "browser://webllm", "byok_router": "browser://webllm", "mock": false, "note": "The application adapter runs inference in WebGPU. No BYOK panel or HTTP model transport is enabled." },
+  "local_inference": { "adapter": "./local-engine.js", "model": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC", "runtime": "WebLLM 0.2.89", "api_key_required": false, "paid_fallback": false },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "No third-party agent or MCP contact from the application UI." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "formbridge", "front_man": "readiness_guide", "available": false, "reason": "Static bundle; no public MCP server is deployed." },
+  "theme": { "primary": "#115e59" },
+  "linking": { "protocol": "nsdeploy-link/v1", "exports": [{ "network": "formbridge", "front_man": "readiness_guide", "aliases": ["formbridge", "readiness_guide"], "url": "formbridge" }], "imports": [], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": false, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["get_requirements", "get_document_inventory", "check_readiness", "verify_evidence"] }
+}

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "formbridge"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
