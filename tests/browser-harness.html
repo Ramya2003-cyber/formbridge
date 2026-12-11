@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FormBridge interoperability checks</title>
+<style>body{font:17px system-ui;max-width:980px;margin:3rem auto;padding:1rem;line-height:1.6}button,input{font:inherit;padding:.7rem;margin:.5rem 0}input{width:95%}pre{white-space:pre-wrap;background:#edf3f5;padding:1rem}button{cursor:pointer}</style>
+<h1>FormBridge cross-origin checks</h1><p>This diagnostic page uses a scripted inference client. It makes no inference API calls. The real WebGPU model is tested separately in the production app.</p>
+<label for="target">Published network URL</label><input id="target" value="https://ramya2003-cyber.github.io/formbridge/formbridge">
+<button id="inspect">Inspect peer metadata and action bridge</button><button id="run" disabled>Run synthetic readiness request</button>
+<div id="consent" hidden><p id="destination"></p><p>Only public agent metadata and the fictional example are used. No account keys or page data are sent.</p><button id="allow">Allow this test</button><button id="deny">Decline</button></div>
+<pre id="result" role="status">Not run.</pre><script type="module" src="/harness.js"></script></html>

@@ -1,5 +1,7 @@
 # Observed validation · 11 December 2026
 
+Latest GitHub Pages check: public HTTP/CORS and real neural workflow passed. The deployed graph exposed no public action; a stateless bridge fix passed real two-origin browser execution locally. See `GITHUB_PAGES_CHECKS.md` for the deployment boundary and reproduction details.
+
 Follow-up: the signed-in hosted preview and real local neural workflow passed. Added zero-spending and two-origin protocol integration checks; see `SUBMISSION_READINESS.md` for the results and the confirmed anonymous-access blocker. Fixture protocol tests do not certify the hosted application as fully interoperable.
 
 - `node --test "tests/*.test.mjs"`: 14 tests passed after the final source changes. Coverage includes evidence matching, exceptions, unsupported conditions, date handling, quotation verification, input limits, report export, read-only action registration, bounded workflow routing and receipt transport.

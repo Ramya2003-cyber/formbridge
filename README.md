@@ -1,7 +1,9 @@
 # FormBridge
 
 A zero-API-cost application readiness workspace for the Open Agentic Web Challenge. Paste requirement lines and document names; get a conservative checklist with exact source quotations. Optional two-agent discussion runs a small open model on the visitor's GPU, inside a browser worker.
-live demo- https://ramya2003-cyber.github.io/formbridge/
+
+Public demo: https://ramya2003-cyber.github.io/formbridge/
+
 ## Run
 
 Node.js 22 or newer is the only development dependency. No npm install, account, API key, credit card, database or paid service is required.
@@ -33,7 +35,7 @@ The 0.5B model is small and can make mistakes or omit details. Source-linked che
 
 Application inputs and conversations stay in page memory. Reloading clears them. No analytics, application-text storage, cloud database or account is used. Model loading contacts esm.sh, Hugging Face and model-library distribution hosts, which receive normal network metadata. A hosted page also makes normal requests to its host.
 
-The local adapter extends `Engine._compile` without changing upstream runtime files. The standard network is model-independent, but the `browser://webllm` default is an **application extension**, not a standard HTTP inference endpoint. Another site's runtime needs its own inference configuration to run this graph. Private page data and actions are not shared through the bridge. Cross-origin end-to-end composition and full MVP interoperability are not yet verified; do not claim full conformance from the generated-file checks alone.
+The local adapter extends `Engine._compile` without changing upstream runtime files. The standard network is model-independent, but the `browser://webllm` default is an **application extension**, not a standard HTTP inference endpoint. Another site's runtime needs its own inference configuration to run this graph. Private page data is never shared. The bridge exposes only a stateless checker for inputs explicitly supplied by the caller. Real two-origin browser execution of the patched bridge passed with a scripted test inference client; see `GITHUB_PAGES_CHECKS.md` for the production deployment status and limits. Do not claim full conformance from generated-file checks alone.
 
 ## Checks
 
@@ -56,7 +58,9 @@ The upstream builder warning about omitted CRUSE is intentional: FormBridge uses
 
 The Site identity is in `.openai/hosting.json`. Owner-private hosting is a preview and is not sufficient for the competition's public URL requirement.
 
-The hosted preview has now been tested while signed in. Anonymous page and manifest requests return HTTP 401. See `SUBMISSION_READINESS.md` for the hosted, spending and protocol checks and the remaining entry requirements.
+The GitHub Pages site is public and its agent files are anonymously accessible with CORS headers. See `GITHUB_PAGES_CHECKS.md` for the live checks and the stateless bridge fix awaiting the owner's push. The earlier Sites preview findings in `SUBMISSION_READINESS.md` are historical.
+
+For GitHub Pages, copy the contents of `dist/` into `docs/`, retain `docs/.nojekyll`, commit and push to `github main`. Pages publishes `main`'s `/docs` folder. After changing network instructions or metadata, regenerate artifacts before copying.
 
 ## Attribution
 

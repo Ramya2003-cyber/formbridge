@@ -36,7 +36,13 @@ export class BrowserModel {
     const next = nextEvidenceTool(messages, tools);
     if (next) {
       const request = messages.filter(m => m.role === 'user').at(-1)?.content || 'Review readiness.';
-      return { content: '', toolCalls: [{ id: `local_${crypto.randomUUID()}`, type: 'function', function: { name: next, arguments: JSON.stringify(next === 'evidence_auditor' ? { request } : {}) } }], finishReason: 'tool_calls', model: 'formbridge-bounded-workflow' };
+      let args = next === 'evidence_auditor' ? { request } : {};
+      const required = tools.find(t => t.function.name === next)?.function.parameters?.required || [];
+      if (next === 'website_check_readiness' && required.includes('requirements')) {
+        try { const supplied = JSON.parse(request); if (typeof supplied.requirements !== 'string' || typeof supplied.documents !== 'string') throw new Error(); args = { requirements: supplied.requirements, documents: supplied.documents, ...(typeof supplied.title === 'string' ? {title:supplied.title} : {}) }; }
+        catch { return { content: 'This imported network needs caller-supplied requirements and documents as a JSON object. It cannot read another visitor\'s private workspace.', toolCalls: [], finishReason: 'stop', model: 'formbridge-bounded-workflow' }; }
+      }
+      return { content: '', toolCalls: [{ id: `local_${crypto.randomUUID()}`, type: 'function', function: { name: next, arguments: JSON.stringify(args) } }], finishReason: 'tool_calls', model: 'formbridge-bounded-workflow' };
     }
     const report = reportFromMessages(messages);
     if (!report) throw new Error('The evidence tool did not return a valid report. No AI answer was generated.');
